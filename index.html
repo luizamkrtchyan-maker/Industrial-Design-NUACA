@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a1016">
+<meta name="description" content="Արդյունաբերական դիզայն՝ ՃՇՀԱՀ Դիզայնի ֆակուլտետ. կրթական ծրագիր, առարկայացանկ, ուսման տևողություն, վարձ, աշխատավարձ և ընդունելության տվյալներ։">
+<title>Արդյունաբերական դիզայն — Կրթական ծրագիր | ՃՇՀԱՀ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   ԳՈՒՅՆԵՐ ԵՎ ՀԻՄՆԱԿԱՆ ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ
+   ===================================================================== */
+:root{
+  --navy:#7a1016; --navy-d:#5a0b10; --red:#9a0d12; --sky:#f6e9e9; --red-t:#f7e4e4;
+  --gold:#a88838; --gold-d:#8a6d27; --gold-t:#f4eedd; --gold-line:#e6dcc0;
+  --ink:#1b1d22; --muted:#5f6670; --line:#e4e4e0; --bg:#f6f6f3; --card:#fff;
+  --r:18px;
+  --maxw:1160px;
+  --pad:16px;
+  --head-h:104px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Sans Armenian",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px;
+  overflow-x:hidden;
+  word-break:keep-all;overflow-wrap:normal;hyphens:manual;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+svg{flex:none}
+.wrap{max-width:var(--maxw);margin-left:auto;margin-right:auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ---------- Կոճակներ ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:14px;font:700 15px/1.2 inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-y{background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(154,13,18,.35)}
+.btn-n{background:var(--navy);color:#fff}
+.btn-l{background:var(--sky);color:var(--navy)}
+
+/* =====================================================================
+   ՎԵՐԵՎԻ ՄԵՆՅՈՒ
+   ===================================================================== */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.logo{display:block;flex:none;padding:8px 0}
+.logo img{display:block;height:44px;width:auto;max-width:none;object-fit:contain}
+.nav{flex:1 1 100%;display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin:0 calc(-1 * var(--pad));padding-left:var(--pad);padding-right:var(--pad);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);transition:.2s}
+.nav a:hover{color:var(--navy);border-color:var(--navy)}
+.nav a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* =====================================================================
+   ԳԼԽԱՎՈՐ ԲԱԺԻՆ (HERO)
+   ===================================================================== */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#7a1016 0%,#5a0b10 58%,#3d070b 100%);clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),0 100%)}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1.2px,transparent 1.5px);background-size:22px 22px;-webkit-mask-image:linear-gradient(115deg,transparent 25%,#000 100%);mask-image:linear-gradient(115deg,transparent 25%,#000 100%)}
+.hero-bg::after{content:"";position:absolute;right:-140px;top:-150px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(232,207,134,.5),rgba(232,207,134,0) 68%)}
+.hero-inner{position:relative;z-index:1;display:grid;gap:34px;padding-top:32px;padding-bottom:66px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#e8cf86;margin-bottom:12px}
+.eyebrow::before{content:"";width:22px;height:3px;background:#e8cf86;border-radius:2px}
+.hero h1{
+  color:#fff;
+  font-size:clamp(32px,9vw,46px);
+  line-height:1.12;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.hero h1 em{display:block;font-style:normal;color:#e8cf86}
+.lead{margin-top:16px;font-size:16.5px;line-height:1.6;color:rgba(255,255,255,.88)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:6px 14px}
+.hero-cta{display:flex;gap:12px;margin-top:26px}
+.hero .btn-y{background:#fff;color:var(--navy);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.hero-media{position:relative;padding:10px 0 30px;max-width:560px;width:100%;margin:0 auto}
+.hm-main{border-radius:20px;overflow:hidden;border:4px solid #fff;background:#fff;box-shadow:0 26px 54px rgba(0,0,0,.42);transform:rotate(1.6deg)}
+.hm-main img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.hm-second{position:absolute;left:-6px;bottom:0;width:40%;border-radius:16px;overflow:hidden;border:4px solid #fff;box-shadow:0 18px 38px rgba(0,0,0,.45);transform:rotate(-4deg)}
+.hm-second img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.hm-badge{position:absolute;z-index:2;animation:float 5s ease-in-out infinite}
+.hm-badge.b2{right:6px;bottom:12px;background:#fff;color:var(--navy);font-size:12.5px;font-weight:800;padding:8px 14px;border-radius:999px;box-shadow:0 12px 26px rgba(0,0,0,.3);animation-delay:-2.2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* =====================================================================
+   ԲԱԺԻՆՆԵՐ (ընդհանուր)
+   ===================================================================== */
+section{padding-top:34px;padding-bottom:6px;scroll-margin-top:var(--head-h)}
+.sec-h{margin-bottom:16px}
+.sec-h .k{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--navy);padding:5px 18px 5px 12px;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+.sec-h h2{
+  font-size:24px;
+  line-height:1.25;
+  font-weight:800;
+  color:var(--navy);
+  margin-top:8px;
+}
+.sec-h p{color:var(--muted);font-size:15px;margin-top:6px}
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:18px}
+.src{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.src a{color:var(--navy);text-underline-offset:2px}
+
+/* ---------- Մասնագիտության մասին ---------- */
+.about .card{border-left:4px solid var(--gold)}
+.about .emb{width:210px;height:auto;margin:0 auto 14px}
+.about p+p{margin-top:12px}
+.about .hl{font-weight:700;background:linear-gradient(transparent 84%,rgba(154,13,18,.22) 84%);padding-bottom:1px;color:var(--navy)}
+
+/* ---------- Նախագծային թեմատիկա (7 ուղղություն՝ անիմացիոն էսքիզներով) ---------- */
+.chairs-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.chair-item{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.chair-item:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(122,16,22,.10);border-color:var(--gold)}
+
+.design-anim{
+  flex:none;width:54px;height:54px;border-radius:14px;
+  background-color:#faf8f3;
+  background-image:
+    linear-gradient(to right, rgba(168,136,56,.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168,136,56,.16) 1px, transparent 1px);
+  background-size:9px 9px;
+  border:1px solid var(--gold-line);
+  display:grid;place-items:center;
+  position:relative;overflow:hidden;
+  transition:background-color .25s,border-color .25s;
+}
+.chair-item:hover .design-anim{background-color:#fff8f8;border-color:var(--red)}
+.design-anim svg{width:38px;height:38px;overflow:visible}
+.design-anim .sketch{stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.design-anim .accent{stroke:var(--gold-d);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.chair-item:hover .design-anim .sketch{stroke:var(--red)}
+
+.anim-gear-1{transform-origin:15px 17px;animation:spinCw 9s linear infinite}
+.anim-gear-2{transform-origin:27px 25px;animation:spinCcw 6s linear infinite}
+.chair-item:hover .anim-gear-1{animation-duration:3s}
+.chair-item:hover .anim-gear-2{animation-duration:2s}
+@keyframes spinCw{to{transform:rotate(360deg)}}
+@keyframes spinCcw{to{transform:rotate(-360deg)}}
+
+.anim-rays{stroke-dasharray:4;animation:pulseRay 2.2s ease-in-out infinite}
+.chair-item:hover .anim-bulb{fill:rgba(232,207,134,.45)}
+@keyframes pulseRay{0%,100%{opacity:.25;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
+
+.anim-wrench{transform-origin:20px 20px;animation:wrenchTurn 3.2s ease-in-out infinite}
+.chair-item:hover .anim-wrench{animation-duration:1.3s}
+@keyframes wrenchTurn{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(18deg)}}
+
+.anim-whisk{transform-origin:20px 18px;animation:whiskSpin 1.6s ease-in-out infinite}
+.anim-wind{stroke-dasharray:6 4;animation:windFlow 1.4s linear infinite}
+.chair-item:hover .anim-whisk{animation-duration:.55s}
+@keyframes whiskSpin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.35)}}
+@keyframes windFlow{to{stroke-dashoffset:-20}}
+
+.anim-chair-line{stroke-dasharray:42;animation:drawChair 3.6s ease-in-out infinite}
+.chair-item:hover .anim-chair-line{animation-duration:1.6s}
+@keyframes drawChair{0%{stroke-dashoffset:42}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-42}}
+
+.anim-cube-top{animation:cubeDrop 2.8s ease-in-out infinite}
+.chair-item:hover .anim-cube-top{animation-duration:1.2s}
+@keyframes cubeDrop{0%,100%{transform:translateY(-3.5px)}45%,65%{transform:translateY(0)}}
+
+.anim-pulse{stroke-dasharray:26;animation:ecgBeat 2.2s linear infinite}
+.chair-item:hover .anim-pulse{animation-duration:1.1s}
+@keyframes ecgBeat{0%{stroke-dashoffset:26}100%{stroke-dashoffset:-26}}
+
+.chair-item b{display:block;font-size:15.5px;font-weight:800;color:var(--navy);line-height:1.3}
+.chair-item span{display:block;margin-top:3px;font-size:13.5px;font-weight:500;color:var(--muted);line-height:1.45}
+
+/* ---------- Կրթական ծրագրի նպատակներ (Bento Grid) ---------- */
+.bento-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.bento-card{
+  position:relative;overflow:hidden;
+  background:#fff;border:1px solid var(--line);
+  border-radius:20px;padding:22px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.bento-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(122,16,22,.10);
+  border-color:var(--gold);
+}
+.bento-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bento-ic{
+  width:46px;height:46px;border-radius:14px;
+  background:var(--sky);color:var(--navy);
+  display:grid;place-items:center;
+  transition:transform .25s ease,background-color .25s ease,color .25s ease;
+}
+.bento-card:hover .bento-ic{background:var(--navy);color:#fff;transform:scale(1.06) rotate(-3deg)}
+.bento-num{
+  font-size:28px;font-weight:800;line-height:1;
+  color:rgba(168,136,56,.28);letter-spacing:-.03em;user-select:none;
+}
+.bento-card h3{font-size:17px;font-weight:800;color:var(--navy);line-height:1.3;margin-bottom:6px}
+.bento-card p{font-size:14.5px;color:var(--muted);line-height:1.55;font-weight:500}
+
+/* Շեշտադրված գլխավոր քարտ (01) + համեմատական/փուլային պատկեր */
+.bento-card.featured{
+  background:linear-gradient(140deg,var(--navy) 0%,var(--navy-d) 100%);
+  border-color:var(--navy);color:#fff;
+  display:grid;grid-template-columns:1fr;gap:18px;align-items:stretch;
+}
+.bento-card.featured::after{
+  content:"";position:absolute;right:-35px;bottom:-35px;width:160px;height:160px;
+  border-radius:50%;background:radial-gradient(circle,rgba(232,207,134,.26),transparent 70%);
+  pointer-events:none;
+}
+.featured-body{
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+}
+.bento-card.featured .bento-ic{background:rgba(255,255,255,.14);color:#e8cf86}
+.bento-card.featured:hover .bento-ic{background:#e8cf86;color:var(--navy-d)}
+.bento-card.featured .bento-num{color:rgba(255,255,255,.18)}
+.bento-card.featured h3{color:#fff}
+.bento-card.featured p{color:rgba(255,255,255,.86)}
+.flow-mini{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:12px;font-weight:700;color:#e8cf86;
+}
+.flow-mini span{background:rgba(255,255,255,.10);padding:4px 10px;border-radius:999px}
+
+.featured-media{
+  position:relative;z-index:1;
+  border-radius:14px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(0,0,0,.22);
+  min-height:190px;
+  display:flex;flex-direction:column;
+}
+.featured-media img{
+  width:100%;height:100%;min-height:190px;object-fit:cover;
+  transition:transform .4s ease;
+}
+.bento-card.featured:hover .featured-media img{transform:scale(1.03)}
+.featured-media .cap{
+  position:absolute;left:10px;right:10px;bottom:10px;
+  background:rgba(27,29,34,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:#fff;font-size:12px;font-weight:700;
+  padding:6px 12px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.16);
+}
+
+/* Պահեստային դաշտ, եթե ֆայլը դեռ դրված չէ պանակում */
+.img-placeholder{
+  width:100%;height:100%;min-height:190px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  text-align:center;padding:18px;
+  font-size:13px;font-weight:700;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.04),rgba(255,255,255,.04) 10px,rgba(255,255,255,.08) 10px,rgba(255,255,255,.08) 20px);
+  color:rgba(255,255,255,.85);
+}
+.img-placeholder.light{
+  background:repeating-linear-gradient(45deg,#faf8f3,#faf8f3 10px,#f3efe4 10px,#f3efe4 20px);
+  color:var(--navy);
+}
+.img-placeholder code{
+  font-size:11.5px;padding:3px 8px;border-radius:6px;
+  background:rgba(0,0,0,.25);color:#e8cf86;
+}
+.img-placeholder.light code{
+  background:var(--gold-t);color:var(--gold-d);border:1px solid var(--gold-line);
+}
+
+/* Ոսկեգույն եզրագծով լայն քարտ */
+.bento-card.wide-light{
+  background:linear-gradient(180deg,#fff 0%,#fcfaf4 100%);
+  border-top:4px solid var(--gold);
+}
+.bento-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.bento-tags span{
+  font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:var(--gold-t);color:var(--gold-d);border:1px solid var(--gold-line);
+}
+
+.tools-bar{
+  margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+}
+.tools-bar b{font-size:14.5px;color:var(--navy)}
+.tools-list{display:flex;flex-wrap:wrap;gap:8px}
+.tools-list i{
+  font-style:normal;font-size:13px;font-weight:700;padding:6px 13px;border-radius:10px;
+  background:var(--red-t);color:var(--red);border:1px solid rgba(154,13,18,.18);
+  transition:transform .2s,background-color .2s,color .2s;
+}
+.tools-list i:hover{transform:translateY(-2px);background:var(--red);color:#fff}
+
+/* ---------- ՈՒՍՈՒՄ ԵՎ ՎԱՐՁ (Անիմացիոն քայլաշար) ---------- */
+.path-wrap{position:relative;overflow:hidden}
+.path-line-bg,.path-line-fill{display:none}
+.path{list-style:none;display:grid;gap:0;position:relative}
+.path li{
+  position:relative;display:flex;gap:14px;padding:0 0 20px;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .5s ease,transform .5s ease;
+}
+.path li:last-child{padding-bottom:0}
+.path li::before{
+  content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--gold),var(--gold-line));
+}
+.path li:last-child::before{display:none}
+
+.path-wrap.in .path li{opacity:1;transform:none}
+.path-wrap.in .path li:nth-child(1){transition-delay:.05s}
+.path-wrap.in .path li:nth-child(2){transition-delay:.22s}
+.path-wrap.in .path li:nth-child(3){transition-delay:.39s}
+
+.path .n{
+  flex:none;width:40px;height:40px;border-radius:50%;
+  background:var(--navy);color:#fff;font-weight:800;font-size:15px;
+  display:grid;place-items:center;z-index:2;
+  border:3px solid #fff;box-shadow:0 4px 12px rgba(122,16,22,.22);
+  transition:transform .3s ease,background-color .3s ease,box-shadow .3s ease;
+}
+.path-wrap.in .path li .n{animation:stepPop .55s cubic-bezier(.2,.8,.2,1) both}
+.path-wrap.in .path li:nth-child(1) .n{animation-delay:.1s}
+.path-wrap.in .path li:nth-child(2) .n{animation-delay:.28s}
+.path-wrap.in .path li:nth-child(3) .n{animation-delay:.46s;background:var(--red)}
+
+@keyframes stepPop{
+  0%{transform:scale(.65)}
+  65%{transform:scale(1.14);box-shadow:0 0 0 7px rgba(168,136,56,.25)}
+  100%{transform:scale(1)}
+}
+
+.path li:hover .n{transform:scale(1.1);background:var(--gold);color:#fff}
+.path .t{
+  flex:1;background:var(--bg);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;transition:border-color .25s,background-color .25s,transform .25s;
+}
+.path li:hover .t{background:#fff;border-color:var(--gold);transform:translateY(-2px)}
+.path .t b{display:block;font-size:16px;color:var(--navy);line-height:1.3}
+.path .t em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:var(--gold-d);background:var(--gold-t);border:1px solid var(--gold-line);border-radius:999px;padding:2px 10px;margin:5px 0}
+.path .t p{font-size:14px;color:var(--muted);line-height:1.5}
+
+.fee-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.fee{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--r);padding:18px}
+.fee.main-fee{border-top:4px solid var(--red);background:linear-gradient(180deg,#fff 0%,#fdf9f9 100%)}
+.fee h3{font-size:17px;font-weight:800;color:var(--navy)}
+.fee .sub{font-size:13px;color:var(--muted);margin-top:2px}
+.fee-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.fee-row:first-of-type{margin-top:10px}
+.fee-row span{font-size:14px;font-weight:600;color:var(--muted)}
+.fee-row b{font-size:20px;font-weight:800;color:var(--red);white-space:nowrap}
+.fee-row b .u{font-size:12px;font-weight:700;margin-left:4px;color:var(--muted)}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:12px;background:var(--gold-t);border:1px solid var(--gold-line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5;color:var(--ink)}
+.note svg{margin-top:2px;color:var(--gold-d)}
+
+/* ---------- Աշխատավարձ ---------- */
+.sal{display:grid;grid-template-columns:1fr;gap:12px}
+.sal-main{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--navy-d));color:#fff;border-radius:var(--r);padding:22px}
+.sal-main::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(168,136,56,.35)}
+.sal-main small{display:block;font-size:13px;font-weight:600;opacity:.9;position:relative;z-index:1}
+.sal-num{position:relative;z-index:1;font-size:clamp(40px,12vw,58px);font-weight:800;line-height:1.05;margin:8px 0 6px;letter-spacing:-.02em}
+.sal-num .unit{font-size:.4em;font-weight:700;margin-left:6px;opacity:.9}
+.sal-delta{position:relative;z-index:1;display:inline-block;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px}
+.bars{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.bars h3{font-size:16px;font-weight:800;color:var(--navy)}
+.bars .per{font-size:12.5px;color:var(--muted);margin-top:2px}
+.bar-row{margin-top:14px}
+.bar-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
+.bar-top b{color:var(--red);white-space:nowrap}
+.bar{height:12px;margin-top:6px;border-radius:99px;background:#eee9df;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--red));transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.in .bar i{width:var(--w)}
+.bar-row small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+
+/* ---------- Առարկայացանկ (Ներդիրներ) ---------- */
+.seg{display:flex;gap:6px;overflow-x:auto;background:#e9e8e3;padding:5px;border-radius:16px;margin-bottom:14px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;font-family:inherit;border:0;background:transparent;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.25;cursor:pointer;transition:.2s;min-height:52px;text-align:center}
+.seg button small{display:block;font-size:11px;font-weight:600;opacity:.85;margin-bottom:2px}
+.seg button[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(122,16,22,.14);border-bottom:3px solid var(--gold)}
+.prog{display:none}
+.prog.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.prog-head{background:#fff;border:1px solid var(--line);border-bottom:4px solid var(--gold);color:var(--navy);border-radius:var(--r) var(--r) 0 0;padding:18px}
+.prog-head .lbl{font-size:12px;font-weight:700;color:var(--gold-d)}
+.prog-head h3{font-size:18px;line-height:1.3;font-weight:800;margin-top:4px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--gold-t);color:var(--navy);border:1px solid var(--gold-line)}
+.spec-list{list-style:none;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);padding:6px 0}
+.spec-list li{display:flex;gap:14px;align-items:flex-start;padding:13px 18px}
+.spec-list li+li{border-top:1px solid var(--line)}
+.spec-list .num-dot{flex:none;width:28px;height:28px;border-radius:8px;background:var(--sky);color:var(--navy);font-weight:800;font-size:13px;display:grid;place-items:center}
+.spec-list span{font-size:15px;font-weight:600;line-height:1.4;color:var(--ink);padding-top:3px}
+.sub-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sub-pills i{font-style:normal;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:8px;background:var(--red-t);color:var(--red);border:1px solid rgba(154,13,18,.18)}
+
+/* ---------- Ուսումնական միջավայր (2 լուսանկարներով) ---------- */
+.why{display:grid;grid-template-columns:1fr;gap:14px}
+.why .card{
+  min-width:0;padding:0;overflow:hidden;
+  display:flex;flex-direction:column;
+  border-top:3px solid var(--gold);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.why .card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(122,16,22,.10);
+}
+.why-media{
+  position:relative;width:100%;height:220px;
+  overflow:hidden;border-bottom:1px solid var(--line);
+  background:var(--bg);
+}
+.why-media img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .45s ease;
+}
+.why .card:hover .why-media img{transform:scale(1.04)}
+.why-tag{
+  position:absolute;left:14px;top:14px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:var(--navy);font-size:12px;font-weight:800;
+  padding:5px 12px;border-radius:999px;
+  border:1px solid rgba(122,16,22,.16);
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+.why-body{
+  padding:20px;display:flex;gap:14px;align-items:flex-start;
+}
+.why .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.why b{display:block;font-size:16.5px;line-height:1.3;color:var(--navy)}
+.why p{font-size:14.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.c1{background:var(--gold-t);color:#7d6424}
+.c2{background:var(--sky);color:var(--navy)}
+
+/* ---------- Հաճախ տրվող հարցեր ---------- */
+.faq{display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.faq details[open]{border-color:var(--gold-line);box-shadow:0 8px 20px rgba(122,16,22,.07)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;font-size:15.5px;font-weight:700;color:var(--navy);line-height:1.35;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;font-size:18px;font-weight:700;transition:transform .2s}
+.faq details[open] summary::after{content:"–";background:var(--navy);color:#fff}
+.faq .ans{padding:0 18px 16px;font-size:14.5px;color:var(--muted);line-height:1.6}
+.faq .ans strong{color:var(--ink)}
+
+/* ---------- Լուսանկարներ ---------- */
+.gal-box{position:relative}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 var(--pad) 8px;margin:0 calc(-1 * var(--pad));scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:82%;scroll-snap-align:center;border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--gold)}
+.gal img{width:100%;height:230px;object-fit:cover}
+.gal figcaption{padding:10px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.gal-arrow{display:none;position:absolute;top:45%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.gal-arrow:hover{background:var(--navy);color:#fff}
+.gal-arrow.prev{left:-22px}
+.gal-arrow.next{right:-22px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:99px;background:#cfcbbf;transition:.25s}
+.dots i.on{width:20px;background:var(--gold)}
+
+/* ---------- Կապ ---------- */
+.contact .row{display:flex;gap:14px;align-items:center;padding:14px 0}
+.contact .row+.row{border-top:1px solid var(--line)}
+.contact .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--sky);color:var(--navy);display:grid;place-items:center}
+.contact small{display:block;font-size:12.5px;color:var(--muted)}
+.contact b{font-size:16px;color:var(--ink)}
+.contact a{text-decoration:none}
+.contact-cta{display:flex;gap:10px;margin-top:14px}
+.contact-cta .btn{flex:1}
+
+/* ---------- Ներքևի մաս ---------- */
+footer{padding:34px 20px 110px;text-align:center;color:var(--muted);font-size:12.5px}
+footer img{height:44px;width:auto;margin:0 auto 10px;opacity:.92}
+
+/* ---------- Հեռախոսի ներքևի կոճակներ ---------- */
+.dock{position:fixed;left:50%;bottom:0;transform:translate(-50%,110%);width:100%;max-width:520px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;gap:10px;z-index:30;transition:transform .3s ease}
+.dock.show{transform:translate(-50%,0)}
+.dock .btn{flex:1;min-height:48px;font-size:14px;padding:0 10px}
+
+/* ---------- Անիմացիա ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.path li{opacity:1;transform:none}.bar i{width:var(--w)}html,.gal{scroll-behavior:auto}}
+
+@media (max-width:360px){
+  .sec-h h2{font-size:21px}
+  .seg button{font-size:12px;padding:8px 10px}
+  .btn{font-size:13.5px;padding:0 12px;gap:6px}
+  .fee-row b{font-size:18px}
+}
+
+/* =====================================================================
+   ՊԼԱՆՇԵՏ (640px և ավելի)
+   ===================================================================== */
+@media (min-width:640px){
+  :root{--pad:28px}
+  .sec-h h2{font-size:28px}
+  .hero h1{font-size:48px}
+  .lead{font-size:17px;max-width:600px}
+  .hero-cta .btn{padding:0 28px}
+  .about .card{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;padding:24px}
+  .about .emb{width:100%;margin:0}
+  .chairs-grid{grid-template-columns:1fr 1fr}
+  .bento-grid{grid-template-columns:1fr 1fr}
+  .bento-card.featured,.bento-card.wide-light{grid-column:span 2}
+  .bento-card.featured{grid-template-columns:1.1fr .9fr}
+  .fee-grid{grid-template-columns:1fr 1fr}
+  .why{grid-template-columns:1fr 1fr;gap:16px}
+  .why-media{height:240px}
+  .gal figure{width:46%;scroll-snap-align:start}
+  .gal img{height:240px}
+  .contact-cta .btn{flex:none;padding:0 26px}
+}
+
+/* =====================================================================
+   ՀԱՄԱԿԱՐԳԻՉ (1000px և ավելի)
+   ===================================================================== */
+@media (min-width:1000px){
+  :root{--pad:32px;--head-h:72px}
+  .top .wrap{flex-wrap:nowrap;gap:24px}
+  .logo{padding:12px 0}
+  .logo img{height:52px}
+  .nav{flex:0 1 auto;margin:0 0 0 auto;padding:0;overflow-x:auto;gap:6px}
+  .nav a{padding:8px 11px;font-size:13px}
+
+  section{padding-top:56px}
+  .sec-h{margin-bottom:22px}
+  .sec-h h2{font-size:32px}
+
+  .hero-inner{grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:68px;padding-bottom:104px}
+  .hero{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%)}
+  .hero h1{font-size:56px}
+  .hero-media{max-width:none;margin:0}
+  .hm-badge.b2{font-size:14px;right:14px;bottom:18px}
+
+  .about{padding-top:44px}
+  .about .card{grid-template-columns:240px 1fr;gap:36px;padding:32px 36px;font-size:16.5px}
+
+  .chairs-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+  .bento-grid{grid-template-columns:repeat(6,1fr);gap:16px}
+  .bento-card.featured{grid-column:span 4;grid-template-columns:1.08fr .92fr}
+  .bento-card.span-2{grid-column:span 2}
+  .bento-card.wide-light{grid-column:span 4}
+
+  .why{gap:20px}
+  .why-media{height:270px}
+  .why-body{padding:24px}
+
+  /* Հորիզոնական անիմացիոն ժամանակացույց համակարգչի վրա */
+  .path-wrap{padding:26px 28px}
+  .path-line-bg,.path-line-fill{
+    display:block;position:absolute;top:45px;left:46px;right:46px;height:3px;border-radius:99px;
+  }
+  .path-line-bg{background:var(--gold-line);z-index:0}
+  .path-line-fill{
+    background:linear-gradient(90deg,var(--gold),var(--red));
+    z-index:1;transform-origin:left center;transform:scaleX(0);
+    transition:transform 1.15s cubic-bezier(.22,.8,.2,1) .15s;
+  }
+  .path-wrap.in .path-line-fill{transform:scaleX(1)}
+
+  .path{grid-template-columns:repeat(3,1fr);gap:16px;z-index:2}
+  .path li{flex-direction:column;padding:0;gap:14px}
+  .path li::before{display:none}
+  .path .t{height:100%}
+
+  .fee-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .sal{grid-template-columns:1fr 1.1fr 1.1fr;gap:16px;align-items:stretch}
+  .sal-main{padding:28px}
+  .faq{grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+
+  .gal{margin:0;padding:0 0 8px;gap:16px}
+  .gal figure{width:calc((100% - 32px) / 3)}
+  .gal img{height:250px}
+  .gal-arrow{display:grid}
+
+  .contact{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;align-items:center;gap:0 24px;padding:20px 28px}
+  .contact .row+.row{border-top:0}
+  .contact-cta{margin-top:0}
+
+  footer{padding-bottom:40px}
+  .dock{display:none}
+}
+
+@media (min-width:1240px){
+  .gal-arrow.prev{left:-56px}
+  .gal-arrow.next{right:-56px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="images/logo.png" alt="ՃՇՀԱՀ"></a>
+    <nav class="nav" aria-label="Բաժիններ">
+      <a href="#about">Մասին</a>
+      <a href="#themes">Թեմատիկա</a>
+      <a href="#objectives">Նպատակներ</a>
+      <a href="#study">Ուսում և վարձ</a>
+      <a href="#salary">Աշխատավարձ</a>
+      <a href="#curriculum">Առարկաներ</a>
+      <a href="#environment">Լաբորատորիաներ</a>
+      <a href="#faq">Հարցեր</a>
+      <a href="#photos">Արվեստանոց</a>
+      <a href="#contact">Կապ</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ԳԼԽԱՎՈՐ ԲԱԺԻՆ -->
+<div class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-text">
+      <div class="eyebrow">Դիզայնի ֆակուլտետ · Կրթական ծրագիր</div>
+      <h1>Արդյունաբերական <em>դիզայն</em></h1>
+      <p class="lead">«Արդյունաբերական դիզայն» մասնագիտացման նախագծային թեմատիկան ընդգրկում է բարդ արտադրական սարքավորումներից ու հաստոցներից մինչև կենցաղային տեխնիկա, կահույք, գործիքներ և խաղալիքներ։</p>
+      <div class="chips">
+        <span>Բակալավր՝ 4 տարի</span>
+        <span>Մագիստրատուրա՝ 1–2 տարի</span>
+        <span>Առկա ուսուցում</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-y" href="#about">Իմանալ ավելին<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="hm-main"><img src="images/sketch-tablet.jpg" alt="Դիզայների էսքիզավորում գրաֆիկական պլանշետի վրա և նախագծային էսքիզներ" width="600" height="400"></div>
+      <div class="hm-second"><img src="images/sketch-markers.jpg" alt="Մարկերներով արդյունաբերական էսքիզներ թղթի վրա" width="600" height="400"></div>
+      <div class="hm-badge b2">Էսքիզից՝ նախագիծ</div>
+    </div>
+  </div>
+</div>
+
+<!-- ՄԱՍՆԱԳԻՏԱՑՄԱՆ ՄԱՍԻՆ -->
+<section id="about" class="about wrap reveal">
+  <div class="card">
+    <img class="emb" src="images/emblem.png" alt="Դիզայնի ֆակուլտետ">
+    <div>
+      <p><span class="hl">«Արդյունաբերական դիզայն» մասնագիտացման</span> նախագծային թեմատիկան ընդգրկում է լայնածավալ անվանացանկ՝ բարդ արտադրական սարքավորումներից ու հաստոցներից մինչև կենցաղային տեխնիկա, կահույք, գործիքներ և զարգացնող խաղալիքներ։</p>
+      <p>Ուսումնական պլանում համադրվում են ստեղծագործական էսքիզավորումը, ծավալատարածական կոմպոզիցիան, էրգոնոմիկան և ժամանակակից եռաչափ նախագծային ծրագրերը՝ <strong>SolidWorks, Rhinoceros, 3D MAX</strong>։</p>
+    </div>
+  </div>
+</section>
+
+<!-- ՆԱԽԱԳԾԱՅԻՆ ԹԵՄԱՏԻԿԱ (7 ՈՒՂՂՈՒԹՅՈՒՆ՝ ԱՆԻՄԱՑԻՈՆ ԷՍՔԻԶՆԵՐՈՎ) -->
+<section id="themes" class="wrap">
+  <div class="sec-h reveal">
+    <div class="k">Լայնածավալ անվանացանկ</div>
+    <h2>Նախագծային թեմատիկա. 7 ուղղություն</h2>
+  </div>
+  <div class="chairs-grid reveal">
+    <div class="chair-item">
+      <div class="design-anim" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <g class="anim-gear-1">
+            <circle class="sketch" cx="15" cy="17" r="6"/>
+            <circle class="accent" cx="15" cy="17" r="2"/>
+            <path class="sketch" d="M15 8.5v2M15 23.5v2M6.5 17h2M21.5 17h2M9 11l1.4 1.4M19.6 21.6l1.4 1.4M21 11l-1.4 1.4M10.4 21.6 9 23"/>
+          </g>
+          <g class="anim-gear-2">
+            <circle class="accent" cx="27" cy="25" r="4.5"/>
+            <circle class="sketch" cx="27" cy="25" r="1.5"/>
+            <path class="accent" d="M27 18.5v1.8M27 29.7v1.8M20.5 25h1.8M31.7 25h1.8M22.5 20.5l1.2 1.2M30.3 28.3l1.2 1.2"/>
+          </g>
+        </svg>
+      </div>
+      <div><b>Հաստոցներ և մեքենաներ</b><span>Արտադրական բարդ սարքավորումներ</span></div>
+    </div>
+
+    <div class="chair-item">
+      <div class="design-anim" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <path class="sketch anim-bulb" d="M14 21a7.5 7.5 0 1 1 12 0c-1.4 1.5-2.2 3-2.5 4.8h-7c-.3-1.8-1.1-3.3-2.5-4.8z"/>
+          <path class="sketch" d="M17 29h6M18 32h4"/>
+          <path class="accent" d="M18.5 25.5v-4l1.5 1.5 1.5-1.5v4"/>
+          <g class="anim-rays" style="transform-origin:20px 15px">
+            <path class="accent" d="M20 4.5v2.5M9.5 9.5l1.8 1.8M30.5 9.5l-1.8 1.8M6.5 18h2.5M31 18h2.5"/>
+          </g>
+        </svg>
+      </div>
+      <div><b>Կենցաղային իրեր</b><span>Էլեկտրոտեխնիկա, լուսավորության սարքեր</span></div>
+    </div>
+
+    <div class="chair-item">
+      <div class="design-anim" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <g class="anim-wrench">
+            <path class="sketch" d="M25.5 7.5a6.5 6.5 0 0 0-8.2 8.2L9 24a2.8 2.8 0 0 0 4 4l8.3-8.3a6.5 6.5 0 0 0 8.2-8.2l-3.6 3.6-2.8-.6-.6-2.8 3.6-3.6z"/>
+            <circle class="accent" cx="11.2" cy="25.8" r="1"/>
+          </g>
+          <path class="accent" d="M27 29l4 4M31 29l-4 4" opacity=".6"/>
+        </svg>
+      </div>
+      <div><b>Գործիքներ</b><span>Այգեգործական, փայտամշակման, շինարարական, մոնտաժային և այլն</span></div>
+    </div>
+
+    <div class="chair-item">
+      <div class="design-anim" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <path class="sketch" d="M13 8h14a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3z"/>
+          <path class="sketch" d="M16 18v5h8v-5"/>
+          <g class="anim-whisk">
+            <ellipse class="accent" cx="20" cy="28.5" rx="4.2" ry="5.5"/>
+            <path class="accent" d="M20 23v11"/>
+          </g>
+          <path class="accent anim-wind" d="M7 13h2M31 13h2"/>
+        </svg>
+      </div>
+      <div><b>Էլեկտրակենցաղային սարքավորումներ</b><span>Հարիչ, ֆեն, փոշեկուլ, ջեռուցիչ և այլն</span></div>
+    </div>
+
+    <div class="chair-item">
+      <div class="design-anim" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <path class="sketch" d="M12 9h16a2 2 0 0 1 2 2v10H10V11a2 2 0 0 1 2-2z"/>
+          <path class="sketch" d="M8 18h4v6h16v-6h4v8a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-8z"/>
+          <path class="sketch" d="M12 28v5M28 28v5"/>
+          <path class="accent anim-chair-line" d="M10 21h20M14 13h12"/>
+        </svg>
+      </div>
+      <div><b>Կահույքի հավաքածուներ</b><span>Տարբեր գոտիների համար՝ բնակելի, աշխատանքային, հասարակական, հանգստի և այլն</span></div>
+    </div>
+
+    <div class="chair-item">
+      <div class="design-anim" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <rect class="sketch" x="8" y="21" width="11" height="11" rx="2"/>
+          <rect class="sketch" x="21" y="21" width="11" height="11" rx="2"/>
+          <circle class="accent" cx="13.5" cy="26.5" r="2"/>
+          <path class="accent" d="M24.5 28.5 26.5 24l2 4.5z"/>
+          <g class="anim-cube-top">
+            <rect class="sketch" x="14.5" y="9" width="11" height="10" rx="2"/>
+            <path class="accent" d="M17.5 9V7h2v2M20.5 9V7h2v2"/>
+          </g>
+        </svg>
+      </div>
+      <div><b>Խաղալիքներ</b><span>Մտավոր և ֆիզիկական զարգացման՝ փափուկ, կոշտ, կոնստրուկտիվ, զվարճանքի, կոլեկտիվ զբաղվածության</span></div>
+    </div>
+
+    <div class="chair-item">
+      <div class="design-anim" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <path class="sketch" d="M16 6h8l1 5h-10l1-5zM15 29h10l-1 5h-8l-1-5z"/>
+          <rect class="sketch" x="11" y="11" width="18" height="18" rx="4.5"/>
+          <path class="accent anim-pulse" d="M13.5 20h3l1.8-4 2.8 8 1.9-4h3.5"/>
+        </svg>
+      </div>
+      <div><b>Մարդու կյանքին աջակցող այլ իրեր</b><span>Բազմաթիվ այլ իրեր, սարքավորումներ և ֆունկցիոնալ ծավալներ</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ԿՐԹԱԿԱՆ ԾՐԱԳՐԻ ՆՊԱՏԱԿՆԵՐԸ (BENTO GRID) -->
+<section id="objectives" class="wrap">
+  <div class="sec-h reveal">
+    <div class="k">Ուսումնական պլան և ծրագրեր</div>
+    <h2>Կրթական ծրագրի հիմնական խնդիրներն ու հմտությունները</h2>
+  </div>
+
+  <div class="bento-grid">
+    <!-- 01. Գլխավոր բորդո քարտ + փուլային/համեմատական պատկեր -->
+    <article class="bento-card featured reveal">
+      <div class="featured-body">
+        <div>
+          <div class="bento-top">
+            <div class="bento-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/></svg></div>
+            <span class="bento-num">01</span>
+          </div>
+          <h3>Ամբողջական նախագծային պրոցես</h3>
+          <p>Տիրապետել ինքնուրույն ստեղծագործական և նախագծային պրոցեսի մեթոդներին՝ առաջին գաղափարից ու էսքիզավորումից մինչև ավարտական նախագիծ։</p>
+        </div>
+        <div class="flow-mini">
+          <span>Գաղափար</span> → <span>Էսքիզ</span> → <span>3D / Մակետ</span> → <span>Ավարտական նախագիծ</span>
+        </div>
+      </div>
+
+      <div class="featured-media">
+        <img src="images/process-stages.jpg" alt="Էսքիզավորումից դեպի 3D մոդել և մակետ անցումը" loading="lazy" onerror="this.parentNode.innerHTML='<div class=\'img-placeholder\'><span>Էսքիզ → 3D մոդել / Մակետ</span><code>images/process-stages.jpg</code></div>'">
+        <div class="cap">Էսքիզավորումից՝ 3D մոդել և մակետ</div>
+      </div>
+    </article>
+
+    <!-- 02 -->
+    <article class="bento-card span-2 reveal">
+      <div>
+        <div class="bento-top">
+          <div class="bento-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+          <span class="bento-num">02</span>
+        </div>
+        <h3>Ձև և ծավալատարածական լուծումներ</h3>
+        <p>Տիրապետել դիզայն օբյեկտների կոմպոզիցիոն և ծավալատարածական լուծումների, կերպարային մշակման խնդիրներին։</p>
+      </div>
+    </article>
+
+    <!-- 03 -->
+    <article class="bento-card span-2 reveal">
+      <div>
+        <div class="bento-top">
+          <div class="bento-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <span class="bento-num">03</span>
+        </div>
+        <h3>Էրգոնոմիկա, նյութ և 3D ծրագրեր</h3>
+        <p>Տիրապետել և կիրառել համակարգչային նախագծային ծրագրերի, էրգոնոմիկայի պահանջները, նյութերի, կոնստրուկցիաների և գունագրաֆիկական խնդիրների իմացությունը։</p>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="bento-card wide-light reveal">
+      <div>
+        <div class="bento-top">
+          <div class="bento-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
+          <span class="bento-num">04</span>
+        </div>
+        <h3>Համալիր նախագծային մշակում</h3>
+        <p>Իրականացնել կենցաղային իրերի, սարքավորումների համալիր նախագծային մշակում՝ անհրաժեշտության դեպքում կիրառելով ծավալների ազատ ձևափոխման, նմանակման, ինչպես նաև մոդուլային, ունիֆիկացիայի և մասշտաբային սկզբունքները։</p>
+      </div>
+      <div class="bento-tags">
+        <span>Ազատ ձևափոխում</span>
+        <span>Նմանակում</span>
+        <span>Մոդուլային սկզբունք</span>
+        <span>Ունիֆիկացիա</span>
+        <span>Մասշտաբայնություն</span>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="bento-card reveal" style="grid-column:1/-1;border-left:4px solid var(--red)">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="bento-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+          <div>
+            <h3 style="margin-bottom:2px">Դիզայն գործի հիմնադրում և շուկայաբանություն</h3>
+            <p>Կողմնորոշվել դիզայն գործի հիմնադրման, կառավարման և շուկայաբանության հարցերում։</p>
+          </div>
+        </div>
+        <span class="bento-num">05</span>
+      </div>
+    </article>
+  </div>
+
+  <div class="tools-bar reveal">
+    <b>Ուսումնական ծրագրում ներառված ծրագրային փաթեթները՝</b>
+    <div class="tools-list">
+      <i>SolidWorks</i>
+      <i>Rhinoceros</i>
+      <i>3D MAX</i>
+      <i>Photoshop</i>
+      <i>Illustrator</i>
+    </div>
+  </div>
+</section>
+
+<!-- ՈՒՍՈՒՄ ԵՎ ՎԱՐՁ (ԱՆԻՄԱՑԻՈՆ ՔԱՅԼԱՇԱՐ + ՊԱՇՏՈՆԱԿԱՆ ՎԱՐՁԱՉԱՓԵՐ) -->
+<section id="study" class="wrap">
+  <div class="sec-h reveal">
+    <div class="k">Ընդունելություն և ուսում</div>
+    <h2>Կրթական աստիճաններ և ուսման վարձ</h2>
+    <p>Ուսման տևողությունը, ընդունելության պայմանները և տարեկան վարձաչափերը։</p>
+  </div>
+
+  <div class="card path-wrap reveal">
+    <div class="path-line-bg" aria-hidden="true"></div>
+    <div class="path-line-fill" aria-hidden="true"></div>
+    <ol class="path">
+      <li>
+        <div class="n">1</div>
+        <div class="t">
+          <b>Ընդունելություն</b>
+          <em>Մրցութային և ոչ մրցութային քննություններ</em>
+          <p>Մրցութային՝ գծանկար և կոմպոզիցիա։ Ոչ մրցութային՝ հայոց լեզու և գրականություն։</p>
+        </div>
+      </li>
+      <li>
+        <div class="n">2</div>
+        <div class="t">
+          <b>Բակալավր</b>
+          <em>4 տարի</em>
+          <p>Առկա ուսուցում՝ Դիզայնի ֆակուլտետում։</p>
+        </div>
+      </li>
+      <li>
+        <div class="n">3</div>
+        <div class="t">
+          <b>Մագիստրատուրա</b>
+          <em>1, 1.5 կամ 2 տարի (առկա)</em>
+          <p>Նույն ուղղության բակալավրի շրջանավարտները ընդունվում են առանց ընդունելության քննության։</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="fee-grid reveal">
+    <div class="fee main-fee">
+      <h3>Բակալավր (ՀՀ քաղաքացիներ)</h3>
+      <div class="sub">տարեկան, 2026–2027 ուստարի · առկա ուսուցում</div>
+      <div class="fee-row"><span>Արդյունաբերական դիզայն</span><b>801,000<span class="u">դրամ</span></b></div>
+      <div class="fee-row"><span>Մրցութային քննություններ</span><b style="font-size:15px;color:var(--navy)">Գծանկար, Կոմպոզիցիա</b></div>
+    </div>
+    <div class="fee">
+      <h3>Բակալավր (օտարերկրյա և սփյուռքահայ)</h3>
+      <div class="sub">տարեկան, 2026–2027 ուստարի</div>
+      <div class="fee-row"><span>Ռուսերեն խմբեր</span><b>960,000<span class="u">դրամ</span></b></div>
+      <div class="fee-row"><span>Անգլերեն խմբեր</span><b>1,080,000<span class="u">դրամ</span></b></div>
+    </div>
+    <div class="fee">
+      <h3>Մագիստրատուրա (օտարերկրյա և սփյուռքահայ)</h3>
+      <div class="sub">տարեկան, 2026–2027 ուստարի</div>
+      <div class="fee-row"><span>Ռուսերեն խմբեր</span><b>1,080,000<span class="u">դրամ</span></b></div>
+      <div class="fee-row"><span>Անգլերեն խմբեր</span><b>1,200,000<span class="u">դրամ</span></b></div>
+    </div>
+  </div>
+
+  <div class="note reveal">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <div><strong>Ծանոթություն պաշտոնական աղբյուրներից։</strong> Պետությունն ամեն տարի մրցութային հիմունքներով հատկացնում է նաև անվճար և զեղչված տեղեր։ ՀՀ քաղաքացիների ընդունելության պայմանները ճշտելու համար դիմել ՃՇՀԱՀ ընդունող հանձնաժողով՝ <a href="tel:+37410303300"><strong>010 303 300</strong></a> կամ <a href="https://dimord.nuaca.am" target="_blank" rel="noopener"><strong>dimord.nuaca.am</strong></a>։</div>
+  </div>
+  <p class="src">Աղբյուրներ՝ «Հայաստանի Բուհերը 2026–2027» տեղեկատու · <a href="https://nuaca.am/%D5%B4%D5%AB%D5%BB%D5%A1%D5%A6%D5%A3%D5%A1%D5%B5%D5%AB%D5%B6/%D5%A2%D5%A1%D5%AF%D5%A1%D5%AC%D5%A1%D5%BE%D6%80%D5%AB%D5%A1%D5%BF1/" target="_blank" rel="noopener">ՃՇՀԱՀ, Բակալավրիատ</a> · <a href="https://nuaca.am/%D5%B4%D5%AB%D5%BB%D5%A1%D5%A6%D5%A3%D5%A1%D5%B5%D5%AB%D5%B6/%D5%B4%D5%A1%D5%A3%D5%AB%D5%BD%D5%BF%D6%80%D5%A1%D5%BF%D5%B8%D6%82%D6%80%D5%A11/" target="_blank" rel="noopener">ՃՇՀԱՀ, Մագիստրատուրա</a>։</p>
+</section>
+
+<!-- ԱՇԽԱՏԱՎԱՐՁ -->
+<section id="salary" class="wrap">
+  <div class="sec-h reveal">
+    <div class="k">Ի՞նչ են վաստակում</div>
+    <h2>Աշխատավարձը Հայաստանում</h2>
+    <p>ՀՀ վիճակագրական կոմիտեի տվյալներով՝ 2026 թվականի հունվար–հուլիս։</p>
+  </div>
+
+  <div class="sal">
+    <div class="sal-main reveal">
+      <small>Միջին ամսական անվանական աշխատավարձ, ՀՀ</small>
+      <div class="sal-num"><span class="count" data-count="312238">312,238</span><span class="unit">դրամ</span></div>
+      <div class="sal-delta">+5.5% նախորդ տարվա համեմատ</div>
+    </div>
+
+    <div class="bars reveal">
+      <h3>Պետական և ոչ պետական հատված</h3>
+      <div class="per">հունվար–հուլիս 2026, դրամ</div>
+      <div class="bar-row">
+        <div class="bar-top"><span>Պետական հատված</span><b>247,621</b></div>
+        <div class="bar"><i style="--w:73.5%"></i></div>
+        <small>+8.9%</small>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>Ընդհանուր միջին</span><b>312,238</b></div>
+        <div class="bar"><i style="--w:92.7%"></i></div>
+        <small>+5.5%</small>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>Ոչ պետական հատված</span><b>336,684</b></div>
+        <div class="bar"><i style="--w:100%"></i></div>
+        <small>+4.3%</small>
+      </div>
+    </div>
+
+    <div class="bars reveal">
+      <h3>Քո ոլորտին մոտ ոլորտներ</h3>
+      <div class="per">հունիս 2026, դրամ (հունվար–հուլիսի ոլորտային տվյալ չգտա)</div>
+      <div class="bar-row">
+        <div class="bar-top"><span>Մշակող արդյունաբերություն</span><b>258,978</b></div>
+        <div class="bar"><i style="--w:30.6%"></i></div>
+        <small>Իրերի արտադրություն՝ այն, ինչ նախագծում է արդյունաբերական դիզայները</small>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>Տեղեկատվություն և կապ</span><b>846,138</b></div>
+        <div class="bar"><i style="--w:100%"></i></div>
+        <small>3D, UX/UI և թվային նախագծման ոլորտ</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="note reveal">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <div><strong>Ինչպես կարդալ այս թվերը։</strong> Դիզայներների աշխատավարձն առանձին չի հրապարակվում։ Թվերը ոլորտների միջինն են, իսկ քո եկամուտը կախված կլինի փորձից, պորտֆոլիոյից և գործատուից։ «Անվանական» նշանակում է՝ հարկերը չհանած։</div>
+  </div>
+  <p class="src">Աղբյուրներ՝ <a href="https://b24.am/finance/464300.html" target="_blank" rel="noopener">Business 24 (ՀՀ վիճակագրական կոմիտեի տվյալներով)</a> · <a href="https://iravaban.net/571629.html" target="_blank" rel="noopener">Iravaban.net, ոլորտային տվյալներ</a>։</p>
+</section>
+
+<!-- ԱՌԱՐԿԱՅԱՑԱՆԿ -->
+<section id="curriculum" class="wrap">
+  <div class="sec-h reveal">
+    <div class="k">Կրթական ծրագիր</div>
+    <h2>Ուսումնական պլանի առարկայացանկ</h2>
+    <p>Ընտրել կրթամասը՝ ուսումնասիրվող առարկաների ցանկը դիտելու համար։</p>
+  </div>
+
+  <div class="seg reveal" role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="c1" id="tab1"><small>9 առարկա + ծրագրեր</small>Մասնագիտական</button>
+    <button role="tab" aria-selected="false" aria-controls="c2" id="tab2"><small>3 առարկա</small>Կամընտրական</button>
+    <button role="tab" aria-selected="false" aria-controls="c3" id="tab3"><small>19 առարկա</small>Ընդհանուր մասնագիտական</button>
+    <button role="tab" aria-selected="false" aria-controls="c4" id="tab4"><small>5 առարկա</small>Հումանիտար</button>
+  </div>
+
+  <!-- 1. Մասնագիտական կրթամաս -->
+  <div class="prog on" id="c1" role="tabpanel" aria-labelledby="tab1">
+    <div class="prog-head">
+      <div class="lbl">Կրթամաս 01</div>
+      <h3>Մասնագիտական կրթամաս</h3>
+      <div class="pills"><span class="pill">Դիզայն նախագծում</span><span class="pill">Մակետավորում</span><span class="pill">3D մոդելավորում</span><span class="pill">UX/UI դիզայն</span></div>
+    </div>
+    <ol class="spec-list">
+      <li><div class="num-dot">1</div><span>Դիզայն նախագծում</span></li>
+      <li><div class="num-dot">2</div><span>Մակետավորում</span></li>
+      <li><div class="num-dot">3</div><span>Գրաֆիկական դիզայն</span></li>
+      <li><div class="num-dot">4</div><span>WEB դիզայն</span></li>
+      <li><div class="num-dot">5</div><span>Փաթեթավորման դիզայն</span></li>
+      <li><div class="num-dot">6</div><span>Գրաֆիկական արտադրանքի տեխնոլոգիա</span></li>
+      <li><div class="num-dot">7</div><span>Կերպարային գրաֆիկա</span></li>
+      <li>
+        <div class="num-dot">8</div>
+        <div>
+          <span>Ծրագրային փաթեթներ</span>
+          <div class="sub-pills">
+            <i>Photoshop</i>
+            <i>Illustrator</i>
+            <i>3D MAX</i>
+            <i>Rhinoceros</i>
+          </div>
+        </div>
+      </li>
+      <li><div class="num-dot">9</div><span>UX/UI դիզայն</span></li>
+    </ol>
+  </div>
+
+  <!-- 2. Կամընտրական կրթամաս -->
+  <div class="prog" id="c2" role="tabpanel" aria-labelledby="tab2">
+    <div class="prog-head">
+      <div class="lbl">Կրթամաս 02</div>
+      <h3>Կամընտրական կրթամաս</h3>
+      <div class="pills"><span class="pill">CAD / 3D</span><span class="pill">Արդյունաբերական ոճավորում</span></div>
+    </div>
+    <ol class="spec-list">
+      <li><div class="num-dot">1</div><span>Rhinoceros</span></li>
+      <li><div class="num-dot">2</div><span>SolidWorks</span></li>
+      <li><div class="num-dot">3</div><span>Արդյունաբերական իրերի ոճավորում</span></li>
+    </ol>
+  </div>
+
+  <!-- 3. Ընդհանուր մասնագիտական կրթամաս -->
+  <div class="prog" id="c3" role="tabpanel" aria-labelledby="tab3">
+    <div class="prog-head">
+      <div class="lbl">Կրթամաս 03</div>
+      <h3>Ընդհանուր մասնագիտական կրթամաս</h3>
+      <div class="pills"><span class="pill">Էրգոնոմիկա</span><span class="pill">Արխիտեկտոնիկա</span><span class="pill">Էսքիզավորում</span><span class="pill">Պորտֆոլիո</span></div>
+    </div>
+    <ol class="spec-list">
+      <li><div class="num-dot">1</div><span>Էկոլոգիայի հիմունքներ</span></li>
+      <li><div class="num-dot">2</div><span>Գծագրական երկրաչափություն (հատուկ կուրս)</span></li>
+      <li><div class="num-dot">3</div><span>Դիզայն մենեջմենթ</span></li>
+      <li><div class="num-dot">4</div><span>Քաղաքացիական պաշտպանության և արտակարգ իրավիճակների հիմնահարցեր</span></li>
+      <li><div class="num-dot">5</div><span>Արվեստի պատմություն</span></li>
+      <li><div class="num-dot">6</div><span>Դիզայնի պատմություն</span></li>
+      <li><div class="num-dot">7</div><span>Էրգոնոմիկա</span></li>
+      <li><div class="num-dot">8</div><span>Գծանկար</span></li>
+      <li><div class="num-dot">9</div><span>Գունանկար</span></li>
+      <li><div class="num-dot">10</div><span>Քանդակ</span></li>
+      <li><div class="num-dot">11</div><span>Կոմպոզիցիայի հիմունքներ</span></li>
+      <li><div class="num-dot">12</div><span>Գունատեսություն</span></li>
+      <li><div class="num-dot">13</div><span>Արխիտեկտոնիկա</span></li>
+      <li><div class="num-dot">14</div><span>Տիպոգրաֆիկա և շրիֆտ</span></li>
+      <li><div class="num-dot">15</div><span>Լուսանկարչություն</span></li>
+      <li><div class="num-dot">16</div><span>Անիմացիա</span></li>
+      <li><div class="num-dot">17</div><span>Էսքիզավորում</span></li>
+      <li><div class="num-dot">18</div><span>Նախագծային մեթոդաբանություն</span></li>
+      <li><div class="num-dot">19</div><span>Պորտֆոլիո</span></li>
+    </ol>
+  </div>
+
+  <!-- 4. Հումանիտար կրթամաս -->
+  <div class="prog" id="c4" role="tabpanel" aria-labelledby="tab4">
+    <div class="prog-head">
+      <div class="lbl">Կրթամաս 04</div>
+      <h3>Հումանիտար կրթամաս</h3>
+    </div>
+    <ol class="spec-list">
+      <li><div class="num-dot">1</div><span>Հայոց պատմություն</span></li>
+      <li><div class="num-dot">2</div><span>Հայոց լեզու և խոսքի մշակույթ</span></li>
+      <li><div class="num-dot">3</div><span>Ռուսաց լեզու</span></li>
+      <li><div class="num-dot">4</div><span>Օտար լեզու</span></li>
+      <li><div class="num-dot">5</div><span>Ֆիզիկական կուլտուրա</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ՈՒՍՈՒՄՆԱԿԱՆ ՄԻՋԱՎԱՅՐ (2 ԼՈՒՍԱՆԿԱՐՈՎ) -->
+<section id="environment" class="wrap">
+  <div class="sec-h reveal">
+    <div class="k">Ուսումնամեթոդական բազա</div>
+    <h2>Լաբորատորիաներ և ինքնուրույն աշխատանք</h2>
+  </div>
+  <div class="why">
+    <div class="card reveal">
+      <div class="why-media">
+        <img src="images/lab-3d.jpg" alt="Համակարգչային լաբորատորիա՝ 3D նախագծման ծրագրերով աշխատանք" loading="lazy" onerror="this.parentNode.innerHTML='<div class=\'img-placeholder light\'><span>Համակարգչային լաբորատորիա</span><code>images/lab-3d.jpg</code></div>'">
+        <span class="why-tag">Լաբորատորիաներ և լսարաններ</span>
+      </div>
+      <div class="why-body">
+        <div class="ic c1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <div>
+          <b>Տեխնիկապես հագեցված լաբորատորիաներ</b>
+          <p>Դիզայնի մասնագիտական կրթական պրոցեսն իրականացվում է ուսումնամեթոդական բազայում, որն ընդգրկում է տեխնիկապես հագեցված լաբորատորիաներ, արվեստանոցներ և լսարաններ։</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="why-media">
+        <img src="images/workshop-models.jpg" alt="Արվեստանոց՝ մակետավորման և ինքնուրույն նախագծային աշխատանք" loading="lazy" onerror="this.parentNode.innerHTML='<div class=\'img-placeholder light\'><span>Արվեստանոց և մակետավորում</span><code>images/workshop-models.jpg</code></div>'">
+        <span class="why-tag">Արվեստանոցային աշխատանք</span>
+      </div>
+      <div class="why-body">
+        <div class="ic c2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/></svg></div>
+        <div>
+          <b>Ինքնուրույն նախագծային աշխատանք</b>
+          <p>Մասնագիտացման ուսումնական պլանում հումանիտար, բնագիտական և մասնագիտական առարկաներում խիստ կարևորվում է ուսանողների կողմից կատարվող ինքնուրույն աշխատանքը։</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ՀԱՃԱԽ ՏՐՎՈՂ ՀԱՐՑԵՐ -->
+<section id="faq" class="wrap">
+  <div class="sec-h reveal">
+    <div class="k">Տեղեկատու</div>
+    <h2>Հաճախ տրվող հարցեր</h2>
+  </div>
+  <div class="faq reveal">
+    <details>
+      <summary>Քանի՞ տարի է տևում ուսումը</summary>
+      <div class="ans"><strong>Բակալավրը՝ 4 տարի</strong> (առկա ուսուցում)։ <strong>Մագիստրատուրան՝ 1, 1.5 կամ 2 տարի</strong>՝ առկա ուսուցմամբ։ Նույն ուղղության բակալավրի շրջանավարտները մագիստրատուրա ընդունվում են առանց ընդունելության քննության։</div>
+    </details>
+    <details>
+      <summary>Ի՞նչ քննություններ են նախատեսված ընդունելության համար</summary>
+      <div class="ans">2026–2027 ուստարվա ընդունելության տեղեկատուի համաձայն՝ մրցութային քննություններն են <strong>գծանկարը</strong> և <strong>կոմպոզիցիան</strong>, իսկ ոչ մրցութային քննությունը՝ <strong>հայոց լեզուն և գրականությունը</strong>։ Մանրամասները հրապարակվում են <a href="https://dimord.nuaca.am" target="_blank" rel="noopener">dimord.nuaca.am</a> կայքում։</div>
+    </details>
+    <details>
+      <summary>Որքա՞ն է ուսման վարձը</summary>
+      <div class="ans">2026–2027 ուսումնական տարում «Արդյունաբերական դիզայն» բակալավրիատի տարեկան ուսման վարձը ՀՀ քաղաքացիների համար <strong>801,000 դրամ</strong> է։ Օտարերկրյա և սփյուռքահայ դիմորդների համար բակալավրի վարձը <strong>960,000 դրամ</strong> է (ռուսերեն) կամ <strong>1,080,000 դրամ</strong> (անգլերեն), իսկ մագիստրատուրայինը՝ <strong>1,080,000 դրամ</strong> կամ <strong>1,200,000 դրամ</strong>։</div>
+    </details>
+    <details>
+      <summary>Ի՞նչ ծրագրային փաթեթներ են ուսումնասիրվում</summary>
+      <div class="ans">Ուսումնական պլանում ներառված են <strong>SolidWorks, Rhinoceros, 3D MAX, Photoshop, Illustrator</strong> ծրագրային փաթեթները։</div>
+    </details>
+    <details>
+      <summary>Որտե՞ղ է գտնվում ֆակուլտետը</summary>
+      <div class="ans">ՃՇՀԱՀ, ք. Երևան, Տերյան 105, 0009։ Դիզայնի ֆակուլտետը հիմնադրվել է 2007 թվականին։</div>
+    </details>
+  </div>
+</section>
+
+<!-- ԼՈՒՍԱՆԿԱՐՆԵՐ -->
+<section id="photos" class="wrap">
+  <div class="sec-h reveal">
+    <div class="k">Նախագծային գործընթաց</div>
+    <h2>Էսքիզավորում, մոդելավորում և արվեստանոցներ</h2>
+  </div>
+  <div class="gal-box">
+    <button class="gal-arrow prev" type="button" aria-label="Նախորդ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <div class="gal" id="gal">
+      <figure>
+        <img src="images/studio-models.jpg" alt="Ուսանողները արվեստանոցում՝ դարակներին շարված նախագծային մակետների առաջ" loading="lazy">
+        <figcaption>Ուսանողական մակետներ և արվեստանոց</figcaption>
+      </figure>
+      <figure>
+        <img src="images/sculpting.jpg" alt="Ուսանողները քանդակում են կավից" loading="lazy">
+        <figcaption>Քանդակ՝ ձևի և ծավալի հետ աշխատանք</figcaption>
+      </figure>
+      <figure>
+        <img src="images/students-logo.jpg" alt="Ուսանողները միասին աշխատում են գծագրերի վրա" loading="lazy" style="object-position:50% 68%">
+        <figcaption>Թիմային նախագծային աշխատանք</figcaption>
+      </figure>
+      <figure>
+        <img src="images/swatches.jpg" alt="Գունանմուշներ, մատիտներ և գծագրեր սեղանի վրա" loading="lazy">
+        <figcaption>Գույն, նյութ և գծագիր</figcaption>
+      </figure>
+    </div>
+    <button class="gal-arrow next" type="button" aria-label="Հաջորդ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<!-- ԿԱՊ -->
+<section id="contact" class="wrap">
+  <div class="sec-h reveal">
+    <div class="k">Պաշտոնական տվյալներ</div>
+    <h2>Կապ ՃՇՀԱՀ-ի հետ</h2>
+  </div>
+  <div class="card contact reveal">
+    <div class="row"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small>Հասցե</small><b>ք. Երևան, Տերյան 105, 0009</b></div></div>
+    <div class="row"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><small>Հեռախոս · ներքին 933</small><a href="tel:+37410303300"><b>010 303 300</b></a></div></div>
+    <div class="row"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><div><small>Կայք · info@nuaca.am</small><a href="https://nuaca.am" target="_blank" rel="noopener"><b>nuaca.am</b></a></div></div>
+    <div class="contact-cta">
+      <a class="btn btn-n" href="tel:+37410303300">Զանգահարել</a>
+      <a class="btn btn-l" href="https://dimord.nuaca.am" target="_blank" rel="noopener">Դիմորդի էջ</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+ </footer>
+
+<div class="dock" id="dock">
+  <a class="btn btn-l" href="#study">Ուսում և վարձ</a>
+  <a class="btn btn-y" href="tel:+37410303300">Զանգահարել</a>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Առարկայացանկի ներդիրներ */
+  var tabs=document.querySelectorAll('.seg button');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){
+      x.setAttribute('aria-selected',x===t);
+      document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',x===t);
+    });
+  });});
+
+  /* Բաժինների հայտնվելու անիմացիա */
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    els.forEach(function(e){io.observe(e);});
+  } else els.forEach(function(e){e.classList.add('in');});
+
+  /* Թվերի հաշվիչ (աշխատավարձ) */
+  function fmt(n){return n.toLocaleString('en-US');}
+  function countUp(el){
+    var to=+el.getAttribute('data-count'), t0=null, dur=1300;
+    function tick(ts){
+      if(t0===null) t0=ts;
+      var p=Math.min((ts-t0)/dur,1), v=Math.round(to*(1-Math.pow(1-p,3)));
+      el.textContent=fmt(v);
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var counters=document.querySelectorAll('.count');
+  if(!reduce && 'IntersectionObserver' in window){
+    var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);co.unobserve(e.target);}});},{threshold:.4});
+    counters.forEach(function(c){co.observe(c);});
+  }
+
+  /* Մենյուի ակտիվ կետ + ներքևի կոճակներ */
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var dock=document.getElementById('dock'), hero=document.getElementById('top'), contact=document.getElementById('contact');
+  function onScroll(){
+    var y=window.scrollY+130, cur=-1;
+    secs.forEach(function(s,i){if(s && s.offsetTop<=y) cur=i;});
+    links.forEach(function(a,i){
+      var on=i===cur;
+      if(on!==a.classList.contains('on')){
+        a.classList.toggle('on',on);
+        var n=a.parentNode;
+        if(on && n.scrollWidth>n.clientWidth) n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:'smooth'});
+      }
+    });
+    var past=window.scrollY>hero.offsetHeight-80;
+    var atContact=contact.getBoundingClientRect().top<window.innerHeight*.6;
+    dock.classList.toggle('show',past && !atContact);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* Լուսանկարների սահիչ */
+  var gal=document.getElementById('gal'), dots=document.getElementById('dots'), figs=gal.querySelectorAll('figure');
+  figs.forEach(function(_,i){var d=document.createElement('i'); if(!i) d.className='on'; dots.appendChild(d);});
+  function step(){return figs[0].offsetWidth+parseFloat(getComputedStyle(gal).columnGap||10);}
+  function updateDots(){
+    var i=Math.round(gal.scrollLeft/step());
+    if(gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-4) i=figs.length-1;
+    [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===i);});
+  }
+  gal.addEventListener('scroll',updateDots,{passive:true});
+  document.querySelector('.gal-arrow.prev').addEventListener('click',function(){gal.scrollBy({left:-step()});});
+  document.querySelector('.gal-arrow.next').addEventListener('click',function(){gal.scrollBy({left:step()});});
+})();
+</script>
+
+</body>
+</html>
